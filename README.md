@@ -4,7 +4,7 @@ Aplikasi kuis flashcard bergaya retro untuk membantu mahasiswa menguasai konsep 
 
 PikselAkun adalah aplikasi kuis web bertema retro yang dirancang untuk membantu mahasiswa menguasai mata kuliah Pengantar Akuntansi (EKMA4115). Aplikasi ini mengusung estetika web awal 9-an dengan font pixelated, palet warna neon, dan efek glitch, menciptakan pengalaman belajar yang unik dan menarik. Fungsionalitas utamanya adalah kuis pilihan ganda yang terinspirasi dari logika flashcard Anki, di mana pengguna dapat menilai tingkat kesulitan setiap soal setelah menjawab. Penilaian ini akan digunakan dalam logika aplikasi untuk memprioritaskan soal-soal yang dianggap sulit, memastikan proses belajar yang lebih efisien dan terfokus. Aplikasi ini sepenuhnya berjalan di frontend, dengan semua 45 soal dan logika kuis terkandung dalam satu paket yang responsif dan cepat.
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/trisetyop/pikselakun-kuis-akuntansi-retro)
 
 ## ✨ Key Features
 
@@ -88,7 +88,7 @@ Ini akan mem-build aplikasi dan men-deploy-nya menggunakan Wrangler CLI. Pastika
 
 Atau, deploy langsung dari repositori GitHub Anda dengan satu klik:
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/trisetyop/pikselakun-kuis-akuntansi-retro)
 
 ## 🤝 Contributing
 
