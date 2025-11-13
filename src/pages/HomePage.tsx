@@ -49,6 +49,9 @@ const QuizView = () => {
   const submitAnswer = useQuizStore((s) => s.submitAnswer);
   const nextQuestion = useQuizStore((s) => s.nextQuestion);
   const question = questions[currentQuestionIndex];
+
+  if (!question) return null; // Guard clause to prevent crash on initial render
+
   const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
   const getButtonClass = (index: number) => {
     if (!isAnswerSubmitted) {
