@@ -1,9 +1,9 @@
 import { create } from 'zustand';
 import { quizQuestions, Question } from '@/data/questions';
-type QuizStatus = 'menu' | 'active' | 'finished';
+type QuizStatus = 'menu' | 'active' | 'finished' | 'review' | 'practice';
 type QuizStage = 'basic' | 'advanced' | 'case-study';
 type Difficulty = 'Sulit' | 'Sedang' | 'Mudah';
-interface AnswerState {
+export interface AnswerState {
   questionId: number;
   answerIndex: number;
   isCorrect: boolean;
@@ -13,6 +13,7 @@ interface QuizState {
   questions: Question[];
   currentQuestionIndex: number;
   userAnswers: AnswerState[];
+  lastCompletedAnswers: AnswerState[];
   score: number;
   quizStatus: QuizStatus;
   quizStage: QuizStage;
@@ -27,6 +28,9 @@ interface QuizActions {
   submitAnswer: () => void;
   nextQuestion: (difficulty: Difficulty) => void;
   restartQuiz: () => void;
+  startReview: () => void;
+  startPracticeDifficult: () => void;
+  backToResults: () => void;
 }
 const shuffleQuestions = (questions: Question[]) => {
   return [...questions].sort(() => Math.random() - 0.5);
@@ -35,6 +39,7 @@ const initialState: QuizState = {
   questions: [],
   currentQuestionIndex: 0,
   userAnswers: [],
+  lastCompletedAnswers: [],
   score: 0,
   quizStatus: 'menu',
   quizStage: 'basic',
@@ -95,7 +100,6 @@ export const useQuizStore = create<QuizState & QuizActions>((set, get) => ({
   },
   nextQuestion: (difficulty: Difficulty) => {
     const { questions, currentQuestionIndex, userAnswers } = get();
-    // Update difficulty for the last answer
     const updatedUserAnswers = [...userAnswers];
     if (updatedUserAnswers.length > 0) {
         updatedUserAnswers[updatedUserAnswers.length - 1].difficulty = difficulty;
@@ -111,10 +115,35 @@ export const useQuizStore = create<QuizState & QuizActions>((set, get) => ({
       set({
         quizStatus: 'finished',
         userAnswers: updatedUserAnswers,
+        lastCompletedAnswers: updatedUserAnswers,
       });
     }
   },
   restartQuiz: () => {
-    set({ ...initialState });
+    set({ ...initialState, lastCompletedAnswers: [] });
+  },
+  startReview: () => {
+    set({ quizStatus: 'review' });
+  },
+  startPracticeDifficult: () => {
+    const { lastCompletedAnswers } = get();
+    const difficultQuestionIds = new Set(
+      lastCompletedAnswers
+        .filter(answer => !answer.isCorrect || answer.difficulty === 'Sulit')
+        .map(answer => answer.questionId)
+    );
+    const difficultQuestions = quizQuestions.filter(q => difficultQuestionIds.has(q.id));
+    if (difficultQuestions.length > 0) {
+      set(state => ({
+        ...initialState,
+        questions: shuffleQuestions(difficultQuestions),
+        quizStatus: 'practice',
+        quizStage: state.quizStage,
+        lastCompletedAnswers: [],
+      }));
+    }
+  },
+  backToResults: () => {
+    set({ quizStatus: 'finished' });
   },
 }));
