@@ -5,6 +5,7 @@ export interface Question {
   correctAnswerIndex: number;
   module: number;
   stage: 'basic' | 'advanced' | 'case-study';
+  explanation: string;
 }
 export const quizQuestions: Question[] = [
   // Modul 1
@@ -15,6 +16,7 @@ export const quizQuestions: Question[] = [
     options: ["Pembukuan", "Manajemen Keuangan", "Akuntansi", "Perpajakan"],
     correctAnswerIndex: 2,
     stage: 'basic',
+    explanation: "Akuntansi adalah 'bahasa bisnis' yang mencakup seluruh proses dari identifikasi transaksi hingga pelaporan informasi yang berguna bagi para pengambil keputusan, baik internal maupun eksternal."
   },
   {
     id: 2,
@@ -23,6 +25,7 @@ export const quizQuestions: Question[] = [
     options: ["Manajer Pemasaran", "Kreditor", "Serikat Pekerja", "Karyawan"],
     correctAnswerIndex: 1,
     stage: 'basic',
+    explanation: "Kreditor (seperti bank atau pemasok) menggunakan informasi akuntansi untuk menilai kelayakan kredit dan risiko sebelum memberikan pinjaman atau menjual barang secara kredit."
   },
   {
     id: 3,
@@ -31,6 +34,7 @@ export const quizQuestions: Question[] = [
     options: ["Prinsip Entitas Ekonomi", "Prinsip Pengakuan Pendapatan", "Prinsip Biaya Historis (Historical Cost Principle)", "Prinsip Konsistensi"],
     correctAnswerIndex: 2,
     stage: 'basic',
+    explanation: "Prinsip Biaya Historis mengharuskan aset dicatat pada harga aslinya saat dibeli. Ini memberikan dasar pencatatan yang objektif dan dapat diverifikasi."
   },
   // Modul 2
   {
@@ -40,6 +44,7 @@ export const quizQuestions: Question[] = [
     options: ["Aset = Modal - Liabilitas", "Aset = Liabilitas + Ekuitas", "Liabilitas = Aset + Ekuitas", "Aset = Pendapatan - Beban"],
     correctAnswerIndex: 1,
     stage: 'basic',
+    explanation: "Persamaan ini menunjukkan bahwa sumber daya yang dimiliki perusahaan (Aset) didanai oleh utang kepada pihak ketiga (Liabilitas) dan investasi dari pemilik (Ekuitas). Ini adalah fondasi dari neraca."
   },
   {
     id: 5,
@@ -48,6 +53,7 @@ export const quizQuestions: Question[] = [
     options: ["(Dr) Beban Sewa Rp12.000.000, (Cr) Kas Rp12.000.000", "(Dr) Sewa Dibayar di Muka Rp12.000.000, (Cr) Kas Rp12.000.000", "(Dr) Kas Rp12.000.000, (Cr) Pendapatan Sewa Rp12.000.000", "(Dr) Beban Sewa Rp12.000.000, (Cr) Utang Sewa Rp12.000.000"],
     correctAnswerIndex: 1,
     stage: 'basic',
+    explanation: "Pembayaran di muka untuk manfaat masa depan (sewa 1 tahun) dicatat sebagai aset (Sewa Dibayar di Muka), bukan sebagai beban langsung. Beban akan diakui secara bertahap setiap bulan."
   },
   {
     id: 6,
@@ -56,6 +62,7 @@ export const quizQuestions: Question[] = [
     options: ["Kas", "Piutang Usaha", "Pendapatan Jasa", "Beban Gaji"],
     correctAnswerIndex: 2,
     stage: 'basic',
+    explanation: "Pendapatan, Liabilitas, dan Ekuitas memiliki saldo normal di sisi Kredit. Kas, Piutang (Aset), dan Beban memiliki saldo normal di sisi Debit."
   },
   {
     id: 7,
@@ -64,6 +71,7 @@ export const quizQuestions: Question[] = [
     options: ["Menjurnal", "Posting", "Meringkas", "Menganalisis"],
     correctAnswerIndex: 1,
     stage: 'basic',
+    explanation: "Posting adalah tahap dalam siklus akuntansi di mana informasi dari jurnal umum dipindahkan atau diklasifikasikan ke dalam akun-akun individual di buku besar."
   },
   // Modul 3
   {
@@ -73,6 +81,7 @@ export const quizQuestions: Question[] = [
     options: ["Untuk menutup akun-akun nominal", "Untuk memastikan semua transaksi sudah dicatat", "Untuk memverifikasi bahwa total debit sama dengan total kredit setelah jurnal penyesuaian diposting", "Untuk menyiapkan jurnal pembalik"],
     correctAnswerIndex: 2,
     stage: 'basic',
+    explanation: "Neraca Saldo Setelah Penyesuaian adalah dasar untuk menyusun laporan keuangan dan membuktikan kesamaan matematis antara total debit dan kredit setelah semua penyesuaian akhir periode dicatat."
   },
   {
     id: 9,
@@ -81,6 +90,7 @@ export const quizQuestions: Question[] = [
     options: ["Aset, Liabilitas, dan Ekuitas", "Pendapatan, Beban, dan Prive (Penarikan)", "Hanya akun Pendapatan dan Beban", "Semua akun yang ada di neraca lajur"],
     correctAnswerIndex: 1,
     stage: 'basic',
+    explanation: "Jurnal penutup digunakan untuk me-nol-kan saldo akun-akun sementara (nominal), yaitu Pendapatan, Beban, dan Prive, dan memindahkan laba/rugi bersih ke akun Ekuitas (Modal atau Laba Ditahan)."
   },
   {
     id: 10,
@@ -89,6 +99,7 @@ export const quizQuestions: Question[] = [
     options: ["(Dr) Perlengkapan Rp3.000.000, (Cr) Beban Perlengkapan Rp3.000.000", "(Dr) Beban Perlengkapan Rp2.000.000, (Cr) Perlengkapan Rp2.000.000", "(Dr) Beban Perlengkapan Rp3.000.000, (Cr) Perlengkapan Rp3.000.000", "(Dr) Perlengkapan Rp2.000.000, (Cr) Beban Perlengkapan Rp2.000.000"],
     correctAnswerIndex: 2,
     stage: 'basic',
+    explanation: "Jumlah perlengkapan yang digunakan (menjadi beban) adalah selisih antara saldo awal dan sisa akhir (Rp5.000.000 - Rp2.000.000 = Rp3.000.000). Jurnal penyesuaian mencatat beban ini dan mengurangi nilai aset perlengkapan."
   },
   {
     id: 11,
@@ -97,6 +108,7 @@ export const quizQuestions: Question[] = [
     options: ["Nominal", "Pendapatan dan Beban", "Riil (Aset, Liabilitas, dan Ekuitas)", "Ikhtisar Laba/Rugi"],
     correctAnswerIndex: 2,
     stage: 'basic',
+    explanation: "Setelah jurnal penutup, semua akun nominal (pendapatan, beban) bersaldo nol. Neraca Saldo Setelah Penutupan hanya berisi akun riil (permanen) yang saldonya akan dibawa ke periode berikutnya."
   },
   // Modul 4
   {
@@ -106,6 +118,7 @@ export const quizQuestions: Question[] = [
     options: ["Laporan Laba Rugi", "Laporan Arus Kas", "Laporan Posisi Keuangan (Neraca)", "Laporan Perubahan Ekuitas"],
     correctAnswerIndex: 2,
     stage: 'basic',
+    explanation: "Laporan Posisi Keuangan atau Neraca adalah 'potret' kondisi keuangan perusahaan pada satu titik waktu tertentu, yang menunjukkan apa yang dimiliki (aset) dan siapa yang mendanainya (liabilitas dan ekuitas)."
   },
   {
     id: 13,
@@ -114,6 +127,7 @@ export const quizQuestions: Question[] = [
     options: ["Laba Usaha", "Laba Bersih", "Laba Kotor", "Pendapatan Operasional"],
     correctAnswerIndex: 2,
     stage: 'basic',
+    explanation: "Laba Kotor mengukur profitabilitas dasar dari penjualan produk sebelum dikurangi biaya operasional lainnya. Ini menunjukkan efisiensi perusahaan dalam memproduksi dan menjual barangnya."
   },
   {
     id: 14,
@@ -122,6 +136,7 @@ export const quizQuestions: Question[] = [
     options: ["Laporan Arus Kas", "Neraca", "Laporan Laba Rugi", "Laporan Perubahan Ekuitas"],
     correctAnswerIndex: 3,
     stage: 'basic',
+    explanation: "Laporan Perubahan Ekuitas (atau Laporan Perubahan Modal) secara spesifik merinci faktor-faktor yang menyebabkan perubahan dalam ekuitas pemilik dari awal hingga akhir periode."
   },
   {
     id: 15,
@@ -130,6 +145,7 @@ export const quizQuestions: Question[] = [
     options: ["Operasi", "Investasi", "Pendanaan", "Non-Kas"],
     correctAnswerIndex: 0,
     stage: 'basic',
+    explanation: "Aktivitas Operasi adalah aktivitas penghasil pendapatan utama perusahaan. Ini mencakup semua transaksi kas yang tidak termasuk dalam aktivitas investasi atau pendanaan."
   },
   // Modul 5
   {
@@ -139,6 +155,7 @@ export const quizQuestions: Question[] = [
     options: ["Pembeli akan mendapat diskon 2% jika membayar dalam 30 hari.", "Pembeli akan mendapat diskon 2% jika membayar dalam 10 hari, atau membayar penuh dalam 30 hari.", "Pembeli harus membayar 2% di muka dan sisanya dalam 10 hingga 30 hari.", "Penjual akan memberi diskon 10% jika dibayar dalam 2 hari."],
     correctAnswerIndex: 1,
     stage: 'basic',
+    explanation: "Ini adalah termin kredit umum. Angka '2' adalah persentase diskon, '10' adalah periode diskon dalam hari, dan 'n/30' berarti pembayaran penuh (net) jatuh tempo dalam 30 hari jika diskon tidak diambil."
   },
   {
     id: 17,
@@ -147,6 +164,7 @@ export const quizQuestions: Question[] = [
     options: ["Jurnal Penerimaan Kas", "Jurnal Pengeluaran Kas", "Jurnal Penjualan", "Jurnal Pembelian"],
     correctAnswerIndex: 2,
     stage: 'basic',
+    explanation: "Jurnal khusus dirancang untuk efisiensi. Jurnal Penjualan secara spesifik hanya digunakan untuk mencatat penjualan kredit, yang merupakan transaksi yang sangat sering terjadi di perusahaan dagang."
   },
   {
     id: 18,
@@ -155,6 +173,7 @@ export const quizQuestions: Question[] = [
     options: ["(Dr) Pembelian Rp10.000.000, (Cr) Utang Dagang Rp10.000.000", "(Dr) Pembelian Rp10.000.000, (Dr) Beban Angkut Pembelian Rp500.000, (Cr) Utang Dagang Rp10.500.000", "(Dr) Pembelian Rp10.500.000, (Cr) Utang Dagang Rp10.500.000", "(Dr) Pembelian Rp10.000.000, (Cr) Kas Rp500.000, (Cr) Utang Dagang Rp9.500.000"],
     correctAnswerIndex: 1,
     stage: 'basic',
+    explanation: "FOB Shipping Point berarti kepemilikan barang berpindah di gudang penjual, sehingga pembeli menanggung biaya angkut. Biaya angkut ini ditambahkan ke biaya perolehan barang (Beban Angkut Pembelian) dan total utang kepada penjual menjadi Rp10.500.000."
   },
   {
     id: 19,
@@ -163,6 +182,7 @@ export const quizQuestions: Question[] = [
     options: ["Mencatat Harga Pokok Penjualan (HPP) dan mengurangi Persediaan", "Mencatat diskon penjualan", "Mencatat penerimaan kas", "Mencatat retur penjualan"],
     correctAnswerIndex: 0,
     stage: 'basic',
+    explanation: "Sistem perpetual secara terus-menerus memperbarui catatan persediaan. Saat penjualan terjadi, jurnal pertama mencatat pendapatan (Dr. Piutang, Cr. Penjualan), dan jurnal kedua mencatat biaya (Dr. HPP, Cr. Persediaan)."
   },
   // Modul 6
   {
@@ -172,6 +192,7 @@ export const quizQuestions: Question[] = [
     options: ["Tanggung jawab tidak terbatas (unlimited liability) bagi sekutu umum", "Adanya saham yang dapat diperjualbelikan", "Pajak berganda (pada laba entitas dan dividen)", "Umur yang tidak terbatas (unlimited life)"],
     correctAnswerIndex: 0,
     stage: 'basic',
+    explanation: "Dalam persekutuan umum, para sekutu secara pribadi bertanggung jawab atas utang-utang persekutuan. Ini berarti aset pribadi mereka dapat digunakan untuk melunasi utang bisnis jika aset persekutuan tidak mencukupi."
   },
   {
     id: 21,
@@ -180,6 +201,7 @@ export const quizQuestions: Question[] = [
     options: ["(Dr) Kas Rp100.000.000, (Dr) Aset Tetap Rp150.000.000, (Cr) Modal Persekutuan Rp250.000.000", "(Dr) Kas Rp250.000.000, (Cr) Modal A Rp100.000.000, (Cr) Modal B Rp150.000.000", "(Dr) Kas Rp100.000.000, (Dr) Tanah Rp150.000.000, (Cr) Modal A Rp100.000.000, (Cr) Modal B Rp150.000.000", "(Dr) Modal A Rp100.000.000, (Dr) Modal B Rp150.000.000, (Cr) Kas Rp250.000.000"],
     correctAnswerIndex: 2,
     stage: 'basic',
+    explanation: "Jurnal harus mencatat aset yang disetor (Kas dan Tanah) di sisi debit dan mengkredit akun modal masing-masing sekutu sesuai dengan nilai kontribusi mereka."
   },
   {
     id: 22,
@@ -188,6 +210,7 @@ export const quizQuestions: Question[] = [
     options: ["Berdasarkan rasio modal awal", "Berdasarkan rasio modal akhir", "Sama rata di antara para sekutu", "Berdasarkan kontribusi waktu kerja"],
     correctAnswerIndex: 2,
     stage: 'basic',
+    explanation: "Menurut hukum perdata yang berlaku umum untuk persekutuan, jika tidak ada perjanjian spesifik, maka laba dan rugi dibagi sama rata, terlepas dari perbedaan jumlah modal yang disetor."
   },
   {
     id: 23,
@@ -196,6 +219,7 @@ export const quizQuestions: Question[] = [
     options: ["Pembentukan", "Revaluasi", "Likuidasi", "Reorganisasi"],
     correctAnswerIndex: 2,
     stage: 'basic',
+    explanation: "Likuidasi adalah proses 'pembubaran' dan penghentian bisnis persekutuan. Ini melibatkan realisasi aset (menjualnya menjadi kas), membayar kreditor, dan mendistribusikan sisa kas kepada para sekutu."
   },
   // Modul 7
   {
@@ -205,6 +229,7 @@ export const quizQuestions: Question[] = [
     options: ["Tanggung jawab terbatas (limited liability) bagi pemegang saham", "Mudah didirikan", "Tidak ada pemisahan antara pemilik dan manajemen", "Tidak dikenakan pajak penghasilan badan"],
     correctAnswerIndex: 0,
     stage: 'basic',
+    explanation: "Tanggung jawab terbatas berarti pemegang saham hanya berisiko kehilangan sejumlah uang yang mereka investasikan. Aset pribadi mereka terlindungi dari klaim kreditor perusahaan."
   },
   {
     id: 25,
@@ -213,6 +238,7 @@ export const quizQuestions: Question[] = [
     options: ["(Dr) Kas Rp10.500.000, (Cr) Modal Saham Biasa Rp10.500.000", "(Dr) Kas Rp10.500.000, (Cr) Modal Saham Biasa Rp10.000.000, (Cr) Agio Saham Biasa Rp500.000", "(Dr) Kas Rp10.000.000, (Dr) Disagio Saham Biasa Rp500.000, (Cr) Modal Saham Biasa Rp10.500.000", "(Dr) Modal Saham Biasa Rp10.000.000, (Dr) Agio Saham Biasa Rp500.000, (Cr) Kas Rp10.500.000"],
     correctAnswerIndex: 1,
     stage: 'basic',
+    explanation: "Kas yang diterima adalah total harga jual (1.000 x Rp10.500). Modal Saham dicatat sebesar nilai nominalnya (1.000 x Rp10.000). Selisih lebihnya (Rp500 per lembar) dicatat sebagai Agio Saham (Modal Disetor Tambahan)."
   },
   {
     id: 26,
@@ -221,6 +247,7 @@ export const quizQuestions: Question[] = [
     options: ["Saham Preferen", "Saham Treasuri (Treasury Stock)", "Saham Bonus", "Saham Dipesan"],
     correctAnswerIndex: 1,
     stage: 'basic',
+    explanation: "Saham Treasuri adalah saham milik perusahaan yang dibeli kembali dari peredaran. Ini bukan aset, melainkan pengurang ekuitas (akun kontra-ekuitas)."
   },
   {
     id: 27,
@@ -229,6 +256,7 @@ export const quizQuestions: Question[] = [
     options: ["Saham Biasa", "Saham Preferen", "Saham Treasuri", "Opsi Saham"],
     correctAnswerIndex: 1,
     stage: 'basic',
+    explanation: "Saham Preferen memiliki hak-hak istimewa (preferensi) dibandingkan saham biasa, terutama dalam hal menerima dividen terlebih dahulu dan mendapatkan klaim aset lebih dulu jika perusahaan dilikuidasi."
   },
   // Modul 8
   {
@@ -238,6 +266,7 @@ export const quizQuestions: Question[] = [
     options: ["Modal Disetor", "Agio Saham", "Laba Ditahan (Retained Earnings)", "Modal Kerja"],
     correctAnswerIndex: 2,
     stage: 'basic',
+    explanation: "Laba Ditahan adalah akumulasi laba perusahaan dari awal berdirinya hingga sekarang, dikurangi semua dividen yang pernah dibagikan. Laba ini 'ditahan' untuk diinvestasikan kembali ke dalam bisnis."
   },
   {
     id: 29,
@@ -246,6 +275,7 @@ export const quizQuestions: Question[] = [
     options: ["Tanggal Pengumuman, Tanggal Pencatatan, Tanggal Pembayaran", "Tanggal Pengumuman, Tanggal Pencatatan, Tanggal Pembayaran", "Tanggal RUPS, Tanggal Pengumuman, Tanggal Pembayaran", "Tanggal Pencatatan, Tanggal Pembayaran, Tanggal Pelaporan"],
     correctAnswerIndex: 0,
     stage: 'basic',
+    explanation: "Tanggal Pengumuman (utang dividen timbul), Tanggal Pencatatan (menentukan siapa yang berhak menerima), dan Tanggal Pembayaran (kas dibayarkan)."
   },
   {
     id: 30,
@@ -254,6 +284,7 @@ export const quizQuestions: Question[] = [
     options: ["Mengurangi total ekuitas", "Menambah total liabilitas", "Tidak mengubah total ekuitas, hanya memindahkan saldo dari Laba Ditahan ke Modal Saham", "Menambah total aset"],
     correctAnswerIndex: 2,
     stage: 'basic',
+    explanation: "Dividen saham hanya mereklasifikasi ekuitas. Sejumlah nilai dari Laba Ditahan dipindahkan ke akun Modal Saham dan Agio Saham. Total ekuitas tetap sama, begitu pula dengan total aset dan liabilitas."
   },
   // Modul 9
   {
@@ -263,6 +294,7 @@ export const quizQuestions: Question[] = [
     options: ["Utang Lancar", "Utang Jangka Panjang", "Ekuitas", "Utang Gaji"],
     correctAnswerIndex: 1,
     stage: 'basic',
+    explanation: "Klasifikasi ini penting dalam neraca untuk analisis likuiditas. Utang Jangka Panjang (contoh: utang obligasi, utang bank jangka panjang) tidak akan jatuh tempo dalam waktu dekat."
   },
   {
     id: 32,
@@ -271,6 +303,7 @@ export const quizQuestions: Question[] = [
     options: ["Premium (Agio Obligasi)", "Diskon (Disagio Obligasi)", "Bunga Obligasi", "Nilai Residu"],
     correctAnswerIndex: 0,
     stage: 'basic',
+    explanation: "Premium terjadi ketika suku bunga kupon obligasi lebih tinggi daripada suku bunga pasar yang berlaku. Investor bersedia membayar lebih untuk mendapatkan imbal hasil kupon yang lebih menarik."
   },
   {
     id: 33,
@@ -279,6 +312,7 @@ export const quizQuestions: Question[] = [
     options: ["Biaya (Cost Method)", "Nilai Wajar (Fair Value Method)", "Ekuitas (Equity Method)", "Konsolidasi"],
     correctAnswerIndex: 1,
     stage: 'basic',
+    explanation: "Untuk investasi trading (diperdagangkan), perubahan nilai pasarnya diakui dalam laporan laba rugi setiap periode pelaporan. Ini mencerminkan niat untuk merealisasikan keuntungan/kerugian dalam jangka pendek."
   },
   // Modul 10
   {
@@ -288,6 +322,7 @@ export const quizQuestions: Question[] = [
     options: ["Job Order Costing (Biaya Pesanan)", "Process Costing (Biaya Proses)", "Activity Based Costing (ABC)", "Standard Costing"],
     correctAnswerIndex: 0,
     stage: 'basic',
+    explanation: "Job Order Costing mengakumulasi biaya untuk setiap 'pekerjaan' atau 'pesanan' yang terpisah. Contohnya termasuk perusahaan konstruksi, percetakan, atau firma hukum."
   },
   {
     id: 35,
@@ -296,6 +331,7 @@ export const quizQuestions: Question[] = [
     options: ["Bahan Baku Langsung, Tenaga Kerja Langsung, dan Overhead Pabrik", "Biaya Pemasaran, Biaya Administrasi, dan Biaya Penjualan", "Bahan Baku, Tenaga Kerja, dan Laba", "Biaya Tetap, Biaya Variabel, dan Biaya Semi-Variabel"],
     correctAnswerIndex: 0,
     stage: 'basic',
+    explanation: "Ini adalah tiga elemen biaya yang digabungkan untuk menentukan total biaya produk: Bahan Baku Langsung (material utama), Tenaga Kerja Langsung (pekerja yang membuat produk), dan Overhead (semua biaya pabrik lainnya)."
   },
   {
     id: 36,
@@ -304,6 +340,7 @@ export const quizQuestions: Question[] = [
     options: ["Faktur Pembelian", "Kartu Biaya Pesanan (Job Cost Sheet)", "Kartu Jam Kerja", "Laporan Laba Rugi"],
     correctAnswerIndex: 1,
     stage: 'basic',
+    explanation: "Kartu Biaya Pesanan berfungsi sebagai buku besar pembantu untuk setiap pesanan, merinci semua biaya produksi yang terkait dengan pesanan tersebut dari awal hingga selesai."
   },
   // Modul 11
   {
@@ -313,6 +350,7 @@ export const quizQuestions: Question[] = [
     options: ["Job Order Costing (Biaya Pesanan)", "Process Costing (Biaya Proses)", "Operation Costing", "Target Costing"],
     correctAnswerIndex: 1,
     stage: 'basic',
+    explanation: "Process Costing mengakumulasi biaya berdasarkan departemen atau proses, kemudian merata-ratakannya ke seluruh unit identik yang diproduksi. Ini cocok untuk produksi massal."
   },
   {
     id: 38,
@@ -321,6 +359,7 @@ export const quizQuestions: Question[] = [
     options: ["Total biaya produksi dibagi jumlah pesanan", "Total biaya produksi dalam satu departemen dibagi dengan unit ekuivalen", "Total biaya bahan baku dibagi total jam kerja", "Total overhead pabrik dibagi total unit yang selesai"],
     correctAnswerIndex: 1,
     stage: 'basic',
+    explanation: "Unit ekuivalen digunakan untuk memperhitungkan unit yang belum selesai diproses. Dengan membagi total biaya dengan unit ekuivalen, kita mendapatkan biaya rata-rata per unit yang akurat untuk periode tersebut."
   },
   {
     id: 39,
@@ -329,6 +368,7 @@ export const quizQuestions: Question[] = [
     options: ["Jumlah unit yang selesai dan ditransfer keluar", "Jumlah unit yang masih dalam proses akhir", "Ukuran yang menyatakan jumlah unit selesai (100%) yang setara dengan unit yang telah diproses sebagian", "Jumlah unit yang rusak dalam proses"],
     correctAnswerIndex: 2,
     stage: 'basic',
+    explanation: "Misalnya, 100 unit yang baru 50% selesai diproses setara dengan 50 unit ekuivalen (100 x 50%). Konsep ini penting untuk mengalokasikan biaya secara adil antara unit yang selesai dan yang belum selesai."
   },
   // Modul 12
   {
@@ -338,6 +378,7 @@ export const quizQuestions: Question[] = [
     options: ["Sistem Pengendalian Intern", "Sistem Informasi Akuntansi (SIA)", "Sistem Manajemen Basis Data", "Sistem Perencanaan Sumber Daya Perusahaan (ERP)"],
     correctAnswerIndex: 1,
     stage: 'basic',
+    explanation: "SIA adalah infrastruktur yang digunakan perusahaan untuk mengelola data keuangannya. Ini lebih dari sekadar software, karena juga mencakup orang yang mengoperasikannya dan prosedur yang diikutinya."
   },
   {
     id: 41,
@@ -346,6 +387,7 @@ export const quizQuestions: Question[] = [
     options: ["Menjaga keamanan aset perusahaan", "Mendorong efisiensi operasional", "Memastikan kepatuhan terhadap hukum dan peraturan", "Menjamin perusahaan pasti mendapatkan laba maksimum"],
     correctAnswerIndex: 3,
     stage: 'basic',
+    explanation: "Pengendalian intern yang baik dapat mengurangi risiko dan meningkatkan kemungkinan mencapai tujuan, tetapi tidak dapat memberikan jaminan absolut bahwa laba maksimum akan tercapai karena faktor eksternal (seperti kondisi pasar) juga berpengaruh."
   },
   {
     id: 42,
@@ -354,6 +396,7 @@ export const quizQuestions: Question[] = [
     options: ["Otorisasi Transaksi", "Pemisahan Tugas (Segregation of Duties)", "Penggunaan Dokumen Bernomor Urut", "Pengecekan Independen"],
     correctAnswerIndex: 1,
     stage: 'basic',
+    explanation: "Pemisahan tugas adalah pilar pengendalian intern. Ini menciptakan sistem saling cek (checks and balances) yang mempersulit terjadinya kecurangan atau kesalahan tanpa terdeteksi."
   },
   {
     id: 43,
@@ -362,6 +405,7 @@ export const quizQuestions: Question[] = [
     options: ["Siklus Pendapatan (Revenue Cycle)", "Siklus Pengeluaran (Expenditure Cycle)", "Siklus Produksi (Production Cycle)", "Siklus Penggajian (Payroll Cycle)"],
     correctAnswerIndex: 0,
     stage: 'basic',
+    explanation: "Siklus Pendapatan mencakup semua proses bisnis yang terkait dengan memberikan barang atau jasa kepada pelanggan dan menagih serta menerima pembayaran dari mereka."
   },
   {
     id: 44,
@@ -370,6 +414,7 @@ export const quizQuestions: Question[] = [
     options: ["Pesanan Pembelian (Purchase Order)", "Permintaan Pembelian (Purchase Requisition)", "Laporan Penerimaan Barang", "Faktur (Invoice)"],
     correctAnswerIndex: 0,
     stage: 'basic',
+    explanation: "Purchase Order (PO) adalah dokumen hukum yang menjadi kontrak antara pembeli dan pemasok. Ini merinci barang, jumlah, harga, dan syarat-syarat pembelian."
   },
   {
     id: 45,
@@ -378,6 +423,7 @@ export const quizQuestions: Question[] = [
     options: ["Penilaian Risiko (Risk Assessment)", "Aktivitas Pengendalian (Control Activities)", "Lingkungan Pengendalian (Control Environment)", "Pemantauan (Monitoring)"],
     correctAnswerIndex: 2,
     stage: 'basic',
+    explanation: "Lingkungan Pengendalian adalah 'nada di puncak' (tone at the top). Jika manajemen tidak menunjukkan komitmen terhadap integritas dan pengendalian, maka komponen pengendalian lainnya kemungkinan besar tidak akan efektif."
   },
   // Advanced Questions
   {
@@ -392,6 +438,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'advanced',
+    explanation: "Metode saldo menurun ganda adalah metode penyusutan yang dipercepat, menghasilkan beban penyusutan yang lebih besar di tahun-tahun awal umur aset dibandingkan dengan metode garis lurus."
   },
   {
     id: 47,
@@ -405,6 +452,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'advanced',
+    explanation: "Dalam inflasi, LIFO (Last-In, First-Out) akan membebankan biaya barang terbaru (yang lebih mahal) ke HPP, sehingga HPP lebih tinggi, laba kotor lebih rendah, dan akibatnya utang pajak juga lebih rendah."
   },
   {
     id: 48,
@@ -418,6 +466,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 2,
     stage: 'advanced',
+    explanation: "Arus kas operasi negatif menunjukkan kerugian operasional. Arus kas investasi positif berarti perusahaan menjual aset jangka panjangnya. Arus kas pendanaan positif berarti perusahaan mendapatkan dana dari utang atau penerbitan saham. Kombinasi ini seringkali menandakan perusahaan sedang berjuang untuk bertahan."
   },
   {
     id: 49,
@@ -431,6 +480,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 3,
     stage: 'advanced',
+    explanation: "Konservatisme berarti mengakui potensi kerugian segera, tetapi hanya mengakui keuntungan jika sudah pasti terealisasi. Ini mengarah pada pelaporan aset dan pendapatan yang cenderung lebih rendah (hati-hati)."
   },
   {
     id: 50,
@@ -444,6 +494,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'advanced',
+    explanation: "Diskon terjadi karena bunga kupon yang ditawarkan obligasi kurang menarik dibandingkan suku bunga yang berlaku di pasar. Untuk mengkompensasi, investor membayar lebih rendah dari nilai nominal."
   },
   {
     id: 51,
@@ -457,6 +508,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 2,
     stage: 'advanced',
+    explanation: "Transaksi non-kas adalah aktivitas investasi atau pendanaan signifikan yang tidak melibatkan kas, seperti menukar aset dengan saham. Ini harus diungkapkan secara terpisah, biasanya di catatan atas laporan keuangan."
   },
   {
     id: 52,
@@ -470,6 +522,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 2,
     stage: 'advanced',
+    explanation: "Prinsip pengakuan pendapatan menyatakan bahwa pendapatan dicatat ketika perusahaan telah memenuhi kewajiban kinerjanya (misalnya, mengirimkan barang atau menyediakan jasa), bukan saat kas berpindah tangan."
   },
   {
     id: 53,
@@ -483,6 +536,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 2,
     stage: 'advanced',
+    explanation: "Goodwill hanya muncul dalam konteks akuisisi bisnis. Ini adalah 'harga premium' yang dibayarkan untuk aset-aset tak berwujud yang tidak dapat diidentifikasi secara terpisah, seperti sinergi, basis pelanggan, atau reputasi."
   },
   {
     id: 54,
@@ -496,6 +550,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'advanced',
+    explanation: "OCI mencakup item-item seperti keuntungan/kerugian yang belum direalisasi dari investasi tertentu atau penyesuaian mata uang asing. Item-item ini 'melewati' laporan laba rugi dan langsung dilaporkan di bagian ekuitas."
   },
   {
     id: 55,
@@ -509,6 +564,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'advanced',
+    explanation: "Rasio lancar di bawah 1.0 (Aset Lancar / Liabilitas Lancar) menunjukkan bahwa perusahaan memiliki lebih sedikit aset lancar daripada liabilitas lancar, yang dapat mengindikasikan masalah likuiditas."
   },
   {
     id: 56,
@@ -522,6 +578,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 2,
     stage: 'advanced',
+    explanation: "Biaya produk adalah biaya yang terkait langsung dengan pembuatan produk (bahan baku, tenaga kerja langsung, overhead pabrik). Biaya periode, seperti biaya pemasaran dan administrasi, dibebankan pada periode terjadinya."
   },
   {
     id: 57,
@@ -535,6 +592,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 0,
     stage: 'advanced',
+    explanation: "HPP dihitung sebagai: Persediaan Awal + Pembelian - Persediaan Akhir. Jika Persediaan Awal terlalu rendah, maka HPP juga akan terlalu rendah. HPP yang lebih rendah akan menghasilkan Laba Bersih yang lebih tinggi."
   },
   {
     id: 58,
@@ -548,6 +606,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'advanced',
+    explanation: "Rekonsiliasi bank menjelaskan perbedaan antara catatan kas perusahaan dan laporan bank, yang biasanya disebabkan oleh item seperti setoran dalam perjalanan, cek beredar, dan biaya bank."
   },
   {
     id: 59,
@@ -561,6 +620,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'advanced',
+    explanation: "Materialitas adalah konsep ambang batas. Akuntan dan auditor fokus pada item-item yang cukup signifikan untuk membuat perbedaan bagi investor atau kreditor. Kesalahan kecil yang tidak material mungkin dapat diabaikan."
   },
   {
     id: 60,
@@ -574,6 +634,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 2,
     stage: 'advanced',
+    explanation: "Pembelian saham treasuri menggunakan kas (mengurangi Aset) dan dicatat sebagai pengurang Ekuitas (akun kontra-ekuitas). Oleh karena itu, kedua sisi persamaan akuntansi menurun."
   },
   {
     id: 61,
@@ -587,6 +648,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 2,
     stage: 'advanced',
+    explanation: "Pada titik impas, perusahaan tidak menghasilkan laba maupun rugi. Laba bersihnya adalah nol karena total pendapatan yang dihasilkan cukup untuk menutupi semua biaya tetap dan variabel."
   },
   {
     id: 62,
@@ -600,6 +662,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'advanced',
+    explanation: "Beban ditangguhkan, atau biaya dibayar di muka (prepaid expense), adalah aset. Contohnya termasuk sewa dibayar di muka atau asuransi dibayar di muka. Kas telah dibayarkan, tetapi bebannya akan diakui di masa depan."
   },
   {
     id: 63,
@@ -613,6 +676,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'advanced',
+    explanation: "Leverage operasi yang tinggi berarti laba perusahaan sangat sensitif terhadap perubahan volume penjualan. Kenaikan kecil dalam penjualan dapat menyebabkan lonjakan besar dalam laba (dan sebaliknya)."
   },
   {
     id: 64,
@@ -626,6 +690,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'advanced',
+    explanation: "Prinsip ini memastikan transparansi dengan mengharuskan pengungkapan informasi penting, seringkali dalam catatan atas laporan keuangan, yang mungkin tidak terlihat dari angka-angka laporan itu sendiri."
   },
   {
     id: 65,
@@ -639,6 +704,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'advanced',
+    explanation: "Perbedaan akuntansinya terletak pada perlakuan nilai nominal dan Laba Ditahan. Stock split mengubah nilai nominal, sedangkan dividen saham melakukan kapitalisasi Laba Ditahan."
   },
   {
     id: 66,
@@ -652,6 +718,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 2,
     stage: 'advanced',
+    explanation: "Biaya yang ditransfer masuk diperlakukan seperti kategori biaya bahan baku baru di departemen penerima. Ini adalah biaya kumulatif dari semua proses sebelumnya."
   },
   {
     id: 67,
@@ -665,6 +732,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 2,
     stage: 'advanced',
+    explanation: "Liabilitas kontinjen adalah potensi kewajiban yang bergantung pada hasil dari peristiwa di masa depan. Jika kemungkinannya 'mungkin terjadi' dan jumlahnya dapat diestimasi, itu harus diungkapkan."
   },
   {
     id: 68,
@@ -678,6 +746,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'advanced',
+    explanation: "Metode tidak langsung dimulai dari laba bersih. Karena laba bersih telah dikurangi oleh beban penyusutan (yang tidak melibatkan pengeluaran kas), kita harus menambahkannya kembali untuk sampai pada arus kas yang sebenarnya."
   },
   {
     id: 69,
@@ -691,6 +760,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 2,
     stage: 'advanced',
+    explanation: "Keuntungan atau kerugian yang belum direalisasi dari investasi 'tersedia untuk dijual' tidak mempengaruhi laba bersih. Sebaliknya, mereka dilaporkan dalam Laba Komprehensif Lain (OCI) di dalam ekuitas."
   },
   {
     id: 70,
@@ -704,6 +774,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 2,
     stage: 'advanced',
+    explanation: "Sistem perpetual memberikan catatan persediaan dan HPP secara real-time. Sistem periodik hanya mengetahui HPP dan persediaan akhir setelah melakukan perhitungan fisik di akhir periode."
   },
   {
     id: 71,
@@ -717,6 +788,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 2,
     stage: 'advanced',
+    explanation: "ROA (Laba Bersih / Total Aset Rata-rata) secara langsung mengukur seberapa efisien manajemen dalam menggunakan aset perusahaan untuk menghasilkan keuntungan."
   },
   {
     id: 72,
@@ -730,6 +802,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'advanced',
+    explanation: "Prinsip ini mengharuskan biaya (beban) dicocokkan dengan pendapatan yang dihasilkannya. Misalnya, HPP dicatat pada periode yang sama dengan pendapatan penjualan dari barang tersebut."
   },
   {
     id: 73,
@@ -743,6 +816,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'advanced',
+    explanation: "Karena adanya tanggung jawab tidak terbatas, defisit modal seorang sekutu yang tidak dapat membayar menjadi kerugian bagi sekutu lainnya, yang harus mereka serap berdasarkan rasio laba/rugi mereka."
   },
   {
     id: 74,
@@ -756,6 +830,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 2,
     stage: 'advanced',
+    explanation: "Jurnal pembalik adalah langkah opsional yang membalik beberapa jenis jurnal penyesuaian (seperti utang gaji). Ini menyederhanakan pencatatan pembayaran gaji berikutnya agar tidak perlu memisahkan antara utang periode lalu dan beban periode berjalan."
   },
   {
     id: 75,
@@ -769,6 +844,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'advanced',
+    explanation: "Titik Impas (Unit) = Biaya Tetap / (Harga Jual per Unit - Biaya Variabel per Unit). Jadi, $100,000 / ($15 - $5) = $100,000 / $10 = 10,000 unit."
   },
   // Case Study Questions
   {
@@ -783,6 +859,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'case-study',
+    explanation: "Beban penyusutan per tahun = (250jt - 25jt) / 5 = 45jt. Akumulasi penyusutan selama 2 tahun (2023 & 2024) = 2 x 45jt = 90jt. Nilai buku = Biaya Perolehan - Akumulasi Penyusutan = 250jt - 90jt = Rp160.000.000."
   },
   {
     id: 77,
@@ -796,6 +873,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 0,
     stage: 'case-study',
+    explanation: "FIFO (First-In, First-Out) berarti barang yang pertama masuk, pertama keluar. HPP = (100 unit x Rp10.000) + (100 unit x Rp12.000) = Rp1.000.000 + Rp1.200.000 = Rp2.200.000."
   },
   {
     id: 78,
@@ -809,6 +887,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 0,
     stage: 'case-study',
+    explanation: "LIFO (Last-In, First-Out) berarti barang terakhir masuk, pertama keluar. HPP = (150 unit x Rp12.000) + (50 unit x Rp10.000) = Rp2.300.000. Persediaan akhir adalah 50 unit yang tersisa dari persediaan awal, jadi 50 x Rp10.000 = Rp500.000."
   },
   {
     id: 79,
@@ -822,6 +901,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'case-study',
+    explanation: "Rasio awal = 500/250 = 2.0. Setelah transaksi, Aset Lancar menjadi 550 (500+50) dan Liabilitas Lancar menjadi 300 (250+50). Rasio baru = 550/300 = 1.83. Rasio menurun."
   },
   {
     id: 80,
@@ -835,6 +915,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'case-study',
+    explanation: "Saldo menurut buku disesuaikan: 45.500.000 - 500.000 (biaya bank) = 45.000.000. Saldo menurut bank disesuaikan: 52.000.000 + 5.000.000 (setoran) - 10.000.000 (cek beredar) = 47.000.000. Ada kesalahan dalam soal, namun penyesuaian buku yang benar adalah Rp45.000.000."
   },
   {
     id: 81,
@@ -848,6 +929,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'case-study',
+    explanation: "Karena bunga kupon (8%) lebih rendah dari bunga pasar (10%), obligasi ini kurang menarik bagi investor. Untuk mengkompensasi, perusahaan harus menjualnya dengan harga diskon (di bawah nilai nominal)."
   },
   {
     id: 82,
@@ -861,6 +943,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'case-study',
+    explanation: "Prinsip pengakuan pendapatan (basis akrual) menyatakan bahwa pendapatan diakui ketika telah dihasilkan (earned), yaitu saat jasa telah diberikan, terlepas dari kapan kas diterima."
   },
   {
     id: 83,
@@ -874,6 +957,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'case-study',
+    explanation: "Laba Kotor = 500-300 = 200jt. Laba Operasi = 200-100 = 100jt. Laba Sebelum Pajak = 100-20 = 80jt. Pajak = 25% x 80jt = 20jt. Laba Bersih = 80jt - 20jt = Rp60.000.000."
   },
   {
     id: 84,
@@ -887,6 +971,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'case-study',
+    explanation: "Total bagian rasio = 3+2+1 = 6. Bagian B = (2/6) * Rp120.000.000 = Rp40.000.000."
   },
   {
     id: 85,
@@ -900,6 +985,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 2,
     stage: 'case-study',
+    explanation: "Pada tanggal pengumuman, perusahaan secara hukum berkewajiban untuk membayar dividen. Kewajiban ini dicatat sebagai Utang Dividen, dan sumbernya diambil dari Laba Ditahan. Totalnya adalah 100.000 x 500 = 50jt."
   },
   {
     id: 86,
@@ -913,6 +999,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 3,
     stage: 'case-study',
+    explanation: "Titik Impas (Unit) = Biaya Tetap / Margin Kontribusi per Unit. Margin Kontribusi = 25.000 - 15.000 = 10.000. Titik Impas = 200.000.000 / 10.000 = 20.000 unit."
   },
   {
     id: 87,
@@ -926,6 +1013,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 2,
     stage: 'case-study',
+    explanation: "Kepemilikan antara 20% dan 50% umumnya menunjukkan adanya pengaruh signifikan. Dalam kasus ini, metode ekuitas digunakan, di mana investor mengakui bagian proporsionalnya atas laba/rugi investee."
   },
   {
     id: 88,
@@ -939,6 +1027,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 0,
     stage: 'case-study',
+    explanation: "Perubahan bersih kas = Arus Kas Operasi + Arus Kas Investasi + Arus Kas Pendanaan. Jadi, 150jt + (-200jt) + 80jt = 30jt. Ini adalah kenaikan bersih kas."
   },
   {
     id: 89,
@@ -952,6 +1041,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'case-study',
+    explanation: "Saat piutang dihapus, akun Piutang Usaha dikredit untuk menghilangkannya. Debitnya adalah ke akun Penyisihan Piutang Tak Tertagih, bukan ke Beban, karena bebannya sudah diakui saat penyisihan dibentuk."
   },
   {
     id: 90,
@@ -965,6 +1055,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'case-study',
+    explanation: "Jumlah saham dividen = 10% x 50.000 = 5.000 lembar. Untuk dividen saham kecil (di bawah 20-25%), Laba Ditahan dikurangi sebesar nilai pasar saham yang dibagikan. Jadi, 5.000 x Rp2.500 = Rp12.500.000."
   },
   {
     id: 91,
@@ -978,6 +1069,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'case-study',
+    explanation: "Penjualan Bersih = Penjualan - Retur - Diskon = 800jt - 20jt - 10jt = 770jt. Laba Kotor = Penjualan Bersih - HPP = 770jt - 450jt = Rp320.000.000."
   },
   {
     id: 92,
@@ -991,6 +1083,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 0,
     stage: 'case-study',
+    explanation: "Ekuitas Akhir = Ekuitas Awal + Laba Bersih - Prive + Investasi Tambahan. Jadi, 500jt + 80jt - 30jt + 50jt = Rp600.000.000."
   },
   {
     id: 93,
@@ -1004,6 +1097,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 2,
     stage: 'case-study',
+    explanation: "Biaya asuransi per tahun adalah 24jt / 2 = 12jt. Pada akhir tahun pertama, satu tahun manfaat asuransi telah digunakan, sehingga harus diakui sebagai Beban Asuransi dan mengurangi aset Asuransi Dibayar di Muka."
   },
   {
     id: 94,
@@ -1017,6 +1111,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 0,
     stage: 'case-study',
+    explanation: "Goodwill adalah selisih lebih antara harga beli dengan nilai wajar aset bersih yang diakuisisi. Jadi, 5 miliar - 4,5 miliar = Rp500 juta Goodwill."
   },
   {
     id: 95,
@@ -1030,6 +1125,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'case-study',
+    explanation: "Kerugian terjadi karena kas yang dibayarkan (990jt) lebih besar dari nilai tercatat utang yang dihapus (980jt). Selisihnya sebesar 10jt diakui sebagai kerugian."
   },
   {
     id: 96,
@@ -1043,6 +1139,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'case-study',
+    explanation: "Perbedaan permanen adalah item yang diakui untuk akuntansi tetapi tidak pernah untuk pajak (atau sebaliknya). Bunga obligasi pemda diakui sebagai pendapatan akuntansi tetapi tidak kena pajak, sehingga perbedaannya permanen."
   },
   {
     id: 97,
@@ -1056,6 +1153,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'case-study',
+    explanation: "Menurut basis akrual, beban gaji harus diakui pada periode terjadinya (Desember), meskipun kas belum dibayarkan. Karena belum dibayar, maka timbul kewajiban yang dicatat sebagai Utang Gaji."
   },
   {
     id: 98,
@@ -1069,6 +1167,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 2,
     stage: 'case-study',
+    explanation: "Stock split tidak mengubah nilai total ekuitas. Ini hanya meningkatkan jumlah lembar saham yang beredar dan mengurangi nilai nominal per saham secara proporsional. Tidak ada jurnal akuntansi yang diperlukan."
   },
   {
     id: 99,
@@ -1082,6 +1181,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'case-study',
+    explanation: "Jika overhead yang dibebankan (berdasarkan tarif estimasi) lebih besar dari overhead aktual yang terjadi, maka terjadi overapplied overhead. Selisih ini harus ditutup pada akhir periode."
   },
   {
     id: 100,
@@ -1095,6 +1195,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 0,
     stage: 'case-study',
+    explanation: "Analisis DuPont menunjukkan bahwa ROA = Margin Laba Bersih x Perputaran Aset. Jadi, ROA = 5% x 2.0 = 10%."
   },
   {
     id: 101,
@@ -1108,6 +1209,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 2,
     stage: 'case-study',
+    explanation: "Pemisahan tugas antara kustodi aset (memegang kas) dan pencatatan (akuntansi) adalah pengendalian kunci. Ini membuat satu orang tidak bisa melakukan dan menyembunyikan kecurangan sendirian."
   },
   {
     id: 102,
@@ -1121,6 +1223,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'case-study',
+    explanation: "Kas diterima, tetapi jasa belum diberikan, sehingga pendapatan belum 'dihasilkan'. Perusahaan memiliki kewajiban untuk memberikan jasa di masa depan, yang dicatat sebagai liabilitas (Pendapatan Diterima di Muka)."
   },
   {
     id: 103,
@@ -1134,6 +1237,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'case-study',
+    explanation: "HPP = Persediaan Awal + Pembelian - Persediaan Akhir. Jika Persediaan Akhir terlalu tinggi, maka HPP akan menjadi terlalu rendah. HPP yang lebih rendah akan menghasilkan Laba Kotor (dan Laba Bersih) yang lebih tinggi."
   },
   {
     id: 104,
@@ -1147,6 +1251,7 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'case-study',
+    explanation: "Pembelian saham treasuri menggunakan kas (mengurangi aset) dan dicatat sebagai akun kontra-ekuitas (pengurang ekuitas). Total ekuitas berkurang sebesar biaya perolehan saham treasuri (1.000 x Rp2.000 = Rp2.000.000)."
   },
   {
     id: 105,
@@ -1160,5 +1265,6 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 3,
     stage: 'case-study',
+    explanation: "A: Aset naik 100, Liabilitas naik 100. B: Aset turun 50, Liabilitas turun 50. C: Satu aset (Kas) naik 20, aset lain (Piutang) turun 20. Semua transaksi ini menjaga persamaan Aset = Liabilitas + Ekuitas tetap seimbang."
   },
 ];

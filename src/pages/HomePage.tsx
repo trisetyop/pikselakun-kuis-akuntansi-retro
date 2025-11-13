@@ -96,6 +96,20 @@ const QuizView = () => {
           </button>
         ))}
       </div>
+      <AnimatePresence>
+        {isAnswerSubmitted && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.5 }}
+            className="mb-6 p-4 border-2 border-dashed border-neon-green text-neon-green font-mono overflow-hidden"
+          >
+            <h3 className="font-pixel text-lg mb-2">Penjelasan:</h3>
+            <p>{question.explanation}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
       <div className="h-20 flex items-center justify-center">
         <AnimatePresence mode="wait">
           {!isAnswerSubmitted ? (
@@ -281,6 +295,10 @@ const ReviewView = () => {
                       {option}
                     </div>
                   ))}
+                </div>
+                <div className="mt-4 p-3 border-2 border-dashed border-neon-green/50 text-neon-green font-mono">
+                  <h4 className="font-pixel text-md mb-2">Penjelasan:</h4>
+                  <p>{q.explanation}</p>
                 </div>
               </div>
             );
