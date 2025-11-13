@@ -1,148 +1,190 @@
-// Home page of the app, Currently a demo page for demonstration.
-// Please rewrite this file to implement your own logic. Do not replace or delete it, simply rewrite this HomePage.tsx file.
-import { useEffect } from 'react'
-import { Sparkles } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { ThemeToggle } from '@/components/ThemeToggle'
-import { Toaster, toast } from '@/components/ui/sonner'
-import { create } from 'zustand'
-import { useShallow } from 'zustand/react/shallow'
-import { AppLayout } from '@/components/layout/AppLayout'
-
-// Timer store: independent slice with a clear, minimal API, for demonstration
-type TimerState = {
-  isRunning: boolean;
-  elapsedMs: number;
-  start: () => void;
-  pause: () => void;
-  reset: () => void;
-  tick: (deltaMs: number) => void;
-}
-
-const useTimerStore = create<TimerState>((set) => ({
-  isRunning: false,
-  elapsedMs: 0,
-  start: () => set({ isRunning: true }),
-  pause: () => set({ isRunning: false }),
-  reset: () => set({ elapsedMs: 0, isRunning: false }),
-  tick: (deltaMs) => set((s) => ({ elapsedMs: s.elapsedMs + deltaMs })),
-}))
-
-// Counter store: separate slice to showcase multiple stores without coupling
-type CounterState = {
-  count: number;
-  inc: () => void;
-  reset: () => void;
-}
-
-const useCounterStore = create<CounterState>((set) => ({
-  count: 0,
-  inc: () => set((s) => ({ count: s.count + 1 })),
-  reset: () => set({ count: 0 }),
-}))
-
-function formatDuration(ms: number): string {
-  const total = Math.max(0, Math.floor(ms / 1000))
-  const m = Math.floor(total / 60)
-  const s = total % 60
-  return `${m}:${s.toString().padStart(2, '0')}`
-}
-
-export function HomePage() {
-  // Select only what is needed to avoid unnecessary re-renders
-  const { isRunning, elapsedMs } = useTimerStore(
-    useShallow((s) => ({ isRunning: s.isRunning, elapsedMs: s.elapsedMs })),
-  )
-  const start = useTimerStore((s) => s.start)
-  const pause = useTimerStore((s) => s.pause)
-  const resetTimer = useTimerStore((s) => s.reset)
-  const count = useCounterStore((s) => s.count)
-  const inc = useCounterStore((s) => s.inc)
-  const resetCount = useCounterStore((s) => s.reset)
-
-  // Drive the timer only while running; avoid update-depth issues with a scoped RAF
-  useEffect(() => {
-    if (!isRunning) return
-    let raf = 0
-    let last = performance.now()
-    const loop = () => {
-      const now = performance.now()
-      const delta = now - last
-      last = now
-      // Read store API directly to keep effect deps minimal and stable
-      useTimerStore.getState().tick(delta)
-      raf = requestAnimationFrame(loop)
-    }
-    raf = requestAnimationFrame(loop)
-    return () => cancelAnimationFrame(raf)
-  }, [isRunning])
-
-  const onPleaseWait = () => {
-    inc()
-    if (!isRunning) {
-      start()
-      toast.success('Building your app…', {
-        description: 'Hang tight, we\'re setting everything up.',
-      })
-    } else {
-      pause()
-      toast.info('Taking a short pause', {
-        description: 'We\'ll continue shortly.',
-      })
-    }
-  }
-
-  const formatted = formatDuration(elapsedMs)
-
+import React from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { CheckCircle, XCircle, BrainCircuit, Award, Repeat } from 'lucide-react';
+import { useQuizStore } from '@/stores/quizStore';
+import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
+import { Progress } from '@/components/ui/progress';
+const GlitchText = ({ children, className }: { children: React.ReactNode; className?: string }) => {
   return (
-    <AppLayout>
-      <div className="min-h-screen flex flex-col items-center justify-center bg-background text-foreground p-4 overflow-hidden relative">
-        <ThemeToggle />
-        <div className="absolute inset-0 bg-gradient-rainbow opacity-10 dark:opacity-20 pointer-events-none" />
-        <div className="text-center space-y-8 relative z-10 animate-fade-in">
-          <div className="flex justify-center">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-primary flex items-center justify-center shadow-primary floating">
-              <Sparkles className="w-8 h-8 text-white rotating" />
-            </div>
-          </div>
-          <h1 className="text-5xl md:text-7xl font-display font-bold text-balance leading-tight">
-            Creating your <span className="text-gradient">app</span>
-          </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto text-pretty">
-            Your application would be ready soon.
-          </p>
-          <div className="flex justify-center gap-4">
-            <Button 
-              size="lg"
-              onClick={onPleaseWait}
-              className="btn-gradient px-8 py-4 text-lg font-semibold hover:-translate-y-0.5 transition-all duration-200"
-              aria-live="polite"
-            >
-              Please Wait
-            </Button>
-          </div>
-          <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground">
-            <div>
-              Time elapsed: <span className="font-medium tabular-nums text-foreground">{formatted}</span>
-            </div>
-            <div>
-              Coins: <span className="font-medium tabular-nums text-foreground">{count}</span>
-            </div>
-          </div>
-          <div className="flex justify-center gap-2">
-            <Button variant="outline" size="sm" onClick={() => { resetTimer(); resetCount(); toast('Reset complete') }}>
-              Reset
-            </Button>
-            <Button variant="outline" size="sm" onClick={() => { inc(); toast('Coin added') }}>
-              Add Coin
-            </Button>
-          </div>
-        </div>
-        <footer className="absolute bottom-8 text-center text-muted-foreground/80">
-          <p>Powered by Cloudflare</p>
-        </footer>
-        <Toaster richColors closeButton />
+    <div className={cn("relative inline-block", className)}>
+      <span className="relative z-10">{children}</span>
+      <span className="absolute top-0 left-0 w-full h-full z-0 text-neon-magenta opacity-80 mix-blend-screen animate-glitch-1" aria-hidden="true">{children}</span>
+      <span className="absolute top-0 left-0 w-full h-full z-0 text-neon-cyan opacity-80 mix-blend-screen animate-glitch-2" aria-hidden="true">{children}</span>
+    </div>
+  );
+};
+const MainMenu = () => {
+  const startQuiz = useQuizStore((s) => s.startQuiz);
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.8 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.8 }}
+      className="text-center space-y-12"
+    >
+      <div className="space-y-4">
+        <h1 className="font-pixel text-5xl md:text-7xl">
+          <GlitchText>PikselAkun</GlitchText>
+        </h1>
+        <p className="font-mono text-neon-green text-lg md:text-xl">Kuis Akuntansi Retro</p>
       </div>
-    </AppLayout>
-  )
+      <motion.button
+        whileHover={{ scale: 1.05, boxShadow: '0 0 25px #00f0ff' }}
+        whileTap={{ scale: 0.95 }}
+        onClick={startQuiz}
+        className="font-pixel text-2xl bg-background border-2 border-neon-cyan text-neon-cyan px-8 py-4 shadow-neon-cyan-glow"
+      >
+        Mulai Kuis
+      </motion.button>
+    </motion.div>
+  );
+};
+const QuizView = () => {
+  const questions = useQuizStore((s) => s.questions);
+  const currentQuestionIndex = useQuizStore((s) => s.currentQuestionIndex);
+  const selectedAnswerIndex = useQuizStore((s) => s.selectedAnswerIndex);
+  const isAnswerSubmitted = useQuizStore((s) => s.isAnswerSubmitted);
+  const selectAnswer = useQuizStore((s) => s.selectAnswer);
+  const submitAnswer = useQuizStore((s) => s.submitAnswer);
+  const nextQuestion = useQuizStore((s) => s.nextQuestion);
+  const question = questions[currentQuestionIndex];
+  const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+  const getButtonClass = (index: number) => {
+    if (!isAnswerSubmitted) {
+      return selectedAnswerIndex === index
+        ? 'bg-neon-magenta/20 border-neon-magenta text-neon-magenta'
+        : 'border-neon-cyan hover:bg-neon-cyan/10';
+    }
+    if (index === question.correctAnswerIndex) {
+      return 'bg-neon-green/20 border-neon-green text-neon-green animate-pulse-correct';
+    }
+    if (index === selectedAnswerIndex) {
+      return 'bg-neon-magenta/20 border-neon-magenta text-neon-magenta animate-pulse-wrong';
+    }
+    return 'border-neon-cyan opacity-50';
+  };
+  return (
+    <motion.div
+      key={currentQuestionIndex}
+      initial={{ opacity: 0, x: 100 }}
+      animate={{ opacity: 1, x: 0 }}
+      exit={{ opacity: 0, x: -100 }}
+      transition={{ duration: 0.3 }}
+      className="w-full max-w-4xl mx-auto"
+    >
+      <div className="space-y-2 mb-6">
+        <p className="font-mono text-neon-cyan">Soal {currentQuestionIndex + 1} dari {questions.length}</p>
+        <Progress value={progress} className="w-full h-2 bg-neon-cyan/20 [&>div]:bg-neon-cyan" />
+      </div>
+      <h2 className="font-mono text-xl md:text-2xl leading-relaxed mb-8 text-left">{question.question}</h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+        {question.options.map((option, index) => (
+          <button
+            key={index}
+            onClick={() => selectAnswer(index)}
+            disabled={isAnswerSubmitted}
+            className={cn(
+              "p-4 border-2 text-left font-mono text-lg rounded-none transition-all duration-200",
+              getButtonClass(index)
+            )}
+          >
+            <span className="text-neon-cyan mr-3">{String.fromCharCode(65 + index)}.</span>
+            {option}
+          </button>
+        ))}
+      </div>
+      <div className="h-20 flex items-center justify-center">
+        <AnimatePresence mode="wait">
+          {!isAnswerSubmitted ? (
+            <motion.button
+              key="submit"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              onClick={submitAnswer}
+              disabled={selectedAnswerIndex === null}
+              className="font-pixel text-xl bg-background border-2 border-neon-cyan text-neon-cyan px-8 py-3 disabled:opacity-50 disabled:cursor-not-allowed hover:enabled:bg-neon-cyan hover:enabled:text-background shadow-neon-cyan-glow"
+            >
+              Cek Jawaban
+            </motion.button>
+          ) : (
+            <motion.div
+              key="difficulty"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              className="text-center space-y-4"
+            >
+              <p className="font-mono text-neon-green">Seberapa sulit soal ini?</p>
+              <div className="flex gap-4">
+                {['Sulit', 'Sedang', 'Mudah'].map((level) => (
+                  <button
+                    key={level}
+                    onClick={() => nextQuestion(level as 'Sulit' | 'Sedang' | 'Mudah')}
+                    className="font-pixel text-md bg-background border-2 border-neon-green text-neon-green px-6 py-2 hover:bg-neon-green hover:text-background"
+                  >
+                    {level}
+                  </button>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </motion.div>
+  );
+};
+const ResultsView = () => {
+  const score = useQuizStore((s) => s.score);
+  const questions = useQuizStore((s) => s.questions);
+  const restartQuiz = useQuizStore((s) => s.restartQuiz);
+  const totalQuestions = questions.length;
+  const percentage = Math.round((score / totalQuestions) * 100);
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 50 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="text-center space-y-8"
+    >
+      <div className="space-y-2">
+        <h2 className="font-pixel text-5xl text-neon-cyan">
+          <GlitchText>Hasil Kuis</GlitchText>
+        </h2>
+        <Award className="w-24 h-24 mx-auto text-neon-green animate-pulse" />
+      </div>
+      <div className="font-mono text-2xl space-y-2">
+        <p>Skor Anda:</p>
+        <p className="font-pixel text-6xl text-neon-green">{percentage}%</p>
+        <p className="text-xl text-neon-cyan">({score} dari {totalQuestions} benar)</p>
+      </div>
+      <motion.button
+        whileHover={{ scale: 1.05, boxShadow: '0 0 25px #39ff14' }}
+        whileTap={{ scale: 0.95 }}
+        onClick={restartQuiz}
+        className="font-pixel text-2xl bg-background border-2 border-neon-green text-neon-green px-8 py-4 shadow-neon-green-glow flex items-center gap-3 mx-auto"
+      >
+        <Repeat className="w-6 h-6" />
+        Ulangi Kuis
+      </motion.button>
+    </motion.div>
+  );
+};
+export function HomePage() {
+  const quizStatus = useQuizStore((s) => s.quizStatus);
+  return (
+    <main className="bg-background text-foreground min-h-screen flex items-center justify-center p-4 sm:p-6 lg:p-8 font-mono relative overflow-hidden">
+      <div className="scanline-overlay"></div>
+      <div className="w-full max-w-4xl mx-auto p-6 md:p-8 border-4 border-neon-cyan shadow-neon-cyan-glow bg-background/80 backdrop-blur-sm">
+        <AnimatePresence mode="wait">
+          {quizStatus === 'menu' && <MainMenu key="menu" />}
+          {quizStatus === 'active' && <QuizView key="quiz" />}
+          {quizStatus === 'finished' && <ResultsView key="results" />}
+        </AnimatePresence>
+      </div>
+      <footer className="absolute bottom-4 text-center text-neon-cyan/50 text-sm">
+        Built with ❤️ at Cloudflare
+      </footer>
+    </main>
+  );
 }
