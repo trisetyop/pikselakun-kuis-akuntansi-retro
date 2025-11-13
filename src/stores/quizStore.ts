@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { quizQuestions, Question } from '@/data/questions';
 type QuizStatus = 'menu' | 'active' | 'finished';
-type QuizStage = 'basic' | 'advanced';
+type QuizStage = 'basic' | 'advanced' | 'case-study';
 type Difficulty = 'Sulit' | 'Sedang' | 'Mudah';
 interface AnswerState {
   questionId: number;
@@ -22,6 +22,7 @@ interface QuizState {
 interface QuizActions {
   startQuiz: () => void;
   startAdvancedQuiz: () => void;
+  startCaseStudyQuiz: () => void;
   selectAnswer: (answerIndex: number) => void;
   submitAnswer: () => void;
   nextQuestion: (difficulty: Difficulty) => void;
@@ -58,6 +59,15 @@ export const useQuizStore = create<QuizState & QuizActions>((set, get) => ({
       questions: shuffleQuestions(advancedQuestions),
       quizStatus: 'active',
       quizStage: 'advanced',
+    });
+  },
+  startCaseStudyQuiz: () => {
+    const caseStudyQuestions = quizQuestions.filter(q => q.stage === 'case-study');
+    set({
+      ...initialState,
+      questions: shuffleQuestions(caseStudyQuestions),
+      quizStatus: 'active',
+      quizStage: 'case-study',
     });
   },
   selectAnswer: (answerIndex: number) => {

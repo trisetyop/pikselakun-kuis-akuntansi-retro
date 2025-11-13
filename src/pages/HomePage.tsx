@@ -141,8 +141,14 @@ const ResultsView = () => {
   const restartQuiz = useQuizStore((s) => s.restartQuiz);
   const quizStage = useQuizStore((s) => s.quizStage);
   const startAdvancedQuiz = useQuizStore((s) => s.startAdvancedQuiz);
+  const startCaseStudyQuiz = useQuizStore((s) => s.startCaseStudyQuiz);
   const totalQuestions = questions.length;
   const percentage = totalQuestions > 0 ? Math.round((score / totalQuestions) * 100) : 0;
+  const getTitle = () => {
+    if (quizStage === 'basic') return 'Tahap 1 Selesai';
+    if (quizStage === 'advanced') return 'Tahap 2 Selesai';
+    return 'Kuis Selesai!';
+  };
   return (
     <motion.div
       initial={{ opacity: 0, y: 50 }}
@@ -151,9 +157,7 @@ const ResultsView = () => {
     >
       <div className="space-y-2">
         <h2 className="font-pixel text-5xl text-neon-cyan">
-          <GlitchText>
-            {quizStage === 'basic' ? 'Tahap 1 Selesai' : 'Kuis Selesai!'}
-          </GlitchText>
+          <GlitchText>{getTitle()}</GlitchText>
         </h2>
         <Award className="w-24 h-24 mx-auto text-neon-green animate-pulse" />
       </div>
@@ -183,8 +187,19 @@ const ResultsView = () => {
             <ArrowRight className="w-5 h-5" />
           </motion.button>
         )}
+        {quizStage === 'advanced' && (
+          <motion.button
+            whileHover={{ scale: 1.05, boxShadow: '0 0 25px #39ff14' }}
+            whileTap={{ scale: 0.95 }}
+            onClick={startCaseStudyQuiz}
+            className="font-pixel text-xl bg-background border-2 border-neon-green text-neon-green px-6 py-3 shadow-neon-green-glow flex items-center gap-3"
+          >
+            Lanjut ke Studi Kasus
+            <ArrowRight className="w-5 h-5" />
+          </motion.button>
+        )}
       </div>
-      {quizStage === 'advanced' && (
+      {quizStage === 'case-study' && (
         <p className="font-mono text-neon-green text-lg">Selamat! Anda telah menyelesaikan semua tahap.</p>
       )}
     </motion.div>
@@ -203,7 +218,7 @@ export function HomePage() {
         </AnimatePresence>
       </div>
       <footer className="absolute bottom-4 text-center text-neon-cyan/50 text-sm">
-        Built with ❤�� at Cloudflare
+        Built with ❤️ at Cloudflare
       </footer>
     </main>
   );

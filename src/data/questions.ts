@@ -4,7 +4,7 @@ export interface Question {
   options: string[];
   correctAnswerIndex: number;
   module: number;
-  stage: 'basic' | 'advanced';
+  stage: 'basic' | 'advanced' | 'case-study';
 }
 export const quizQuestions: Question[] = [
   // Modul 1
@@ -769,5 +769,396 @@ export const quizQuestions: Question[] = [
     ],
     correctAnswerIndex: 1,
     stage: 'advanced',
+  },
+  // Case Study Questions
+  {
+    id: 76,
+    module: 14,
+    question: "PT Retro Jaya membeli mesin pada 1 Januari 2023 seharga Rp250.000.000. Umur manfaat diperkirakan 5 tahun dengan nilai sisa Rp25.000.000. Perusahaan menggunakan metode penyusutan garis lurus. Berapa nilai buku mesin pada 31 Desember 2024?",
+    options: [
+      "Rp205.000.000",
+      "Rp160.000.000",
+      "Rp115.000.000",
+      "Rp250.000.000"
+    ],
+    correctAnswerIndex: 1,
+    stage: 'case-study',
+  },
+  {
+    id: 77,
+    module: 14,
+    question: "Toko Piksel pada bulan Maret memiliki data persediaan berikut: Persediaan awal 100 unit @Rp10.000; Pembelian 150 unit @Rp12.000; Penjualan 200 unit. Jika menggunakan metode FIFO, berapa nilai Harga Pokok Penjualan (HPP) bulan Maret?",
+    options: [
+      "Rp2.200.000",
+      "Rp2.400.000",
+      "Rp2.000.000",
+      "Rp2.300.000"
+    ],
+    correctAnswerIndex: 0,
+    stage: 'case-study',
+  },
+  {
+    id: 78,
+    module: 14,
+    question: "Menggunakan data dari Toko Piksel pada soal sebelumnya, berapa nilai persediaan akhir jika menggunakan metode LIFO?",
+    options: [
+      "Rp500.000",
+      "Rp600.000",
+      "Rp550.000",
+      "Rp700.000"
+    ],
+    correctAnswerIndex: 0,
+    stage: 'case-study',
+  },
+  {
+    id: 79,
+    module: 14,
+    question: "Perusahaan Neon Glow memiliki total aset lancar Rp500 juta dan total liabilitas lancar Rp250 juta. Perusahaan kemudian membeli persediaan secara kredit senilai Rp50 juta. Bagaimana perubahan rasio lancar (current ratio) setelah transaksi ini?",
+    options: [
+      "Meningkat dari 2.0 menjadi 2.2",
+      "Menurun dari 2.0 menjadi 1.83",
+      "Tetap 2.0",
+      "Menurun dari 2.0 menjadi 1.9"
+    ],
+    correctAnswerIndex: 1,
+    stage: 'case-study',
+  },
+  {
+    id: 80,
+    module: 14,
+    question: "Pada 31 Desember, saldo kas menurut buku PT Glitch adalah Rp45.500.000. Saldo menurut rekening koran bank adalah Rp52.000.000. Terdapat setoran dalam perjalanan Rp5.000.000, cek beredar Rp10.000.000, dan biaya administrasi bank Rp500.000 yang belum dicatat perusahaan. Berapa saldo kas yang benar (adjusted balance)?",
+    options: [
+      "Rp47.000.000",
+      "Rp45.000.000",
+      "Rp52.000.000",
+      "Rp46.500.000"
+    ],
+    correctAnswerIndex: 1,
+    stage: 'case-study',
+  },
+  {
+    id: 81,
+    module: 14,
+    question: "PT Synthwave menerbitkan obligasi 5 tahun senilai Rp1.000.000.000 dengan bunga kupon 8% per tahun. Suku bunga pasar saat penerbitan adalah 10%. Obligasi tersebut akan terjual dengan...",
+    options: [
+      "Harga premium (di atas nilai nominal)",
+      "Harga diskon (di bawah nilai nominal)",
+      "Harga nominal (sama dengan nilai nominal)",
+      "Tidak dapat ditentukan"
+    ],
+    correctAnswerIndex: 1,
+    stage: 'case-study',
+  },
+  {
+    id: 82,
+    module: 14,
+    question: "Sebuah perusahaan jasa menyelesaikan pekerjaan senilai Rp20.000.000 pada bulan Desember, namun baru menerima pembayaran pada bulan Januari. Menurut prinsip akuntansi akrual, kapan pendapatan tersebut harus diakui?",
+    options: [
+      "Di bulan Januari saat kas diterima.",
+      "Di bulan Desember saat pekerjaan diselesaikan.",
+      "Dibagi dua, setengah di Desember dan setengah di Januari.",
+      "Saat faktur diterbitkan."
+    ],
+    correctAnswerIndex: 1,
+    stage: 'case-study',
+  },
+  {
+    id: 83,
+    module: 14,
+    question: "Laporan Laba Rugi PT Digital Dreams menunjukkan: Penjualan Rp500 juta, HPP Rp300 juta, Beban Operasi Rp100 juta, Beban Bunga Rp20 juta, dan Tarif Pajak 25%. Berapa Laba Bersih perusahaan?",
+    options: [
+      "Rp80.000.000",
+      "Rp60.000.000",
+      "Rp75.000.000",
+      "Rp100.000.000"
+    ],
+    correctAnswerIndex: 1,
+    stage: 'case-study',
+  },
+  {
+    id: 84,
+    module: 14,
+    question: "Persekutuan A, B, dan C membagi laba dengan rasio 3:2:1. Jika laba bersih periode ini adalah Rp120.000.000, berapa bagian laba yang diterima oleh B?",
+    options: [
+      "Rp60.000.000",
+      "Rp40.000.000",
+      "Rp20.000.000",
+      "Rp120.000.000"
+    ],
+    correctAnswerIndex: 1,
+    stage: 'case-study',
+  },
+  {
+    id: 85,
+    module: 14,
+    question: "PT Vektor Grafika mengumumkan dividen kas sebesar Rp500 per lembar untuk 100.000 lembar saham yang beredar. Jurnal pada tanggal pengumuman adalah...",
+    options: [
+      "(Dr) Kas, (Cr) Utang Dividen",
+      "(Dr) Laba Ditahan, (Cr) Kas",
+      "(Dr) Laba Ditahan, (Cr) Utang Dividen",
+      "Tidak ada jurnal"
+    ],
+    correctAnswerIndex: 2,
+    stage: 'case-study',
+  },
+  {
+    id: 86,
+    module: 14,
+    question: "Perusahaan Manufaktur 8-Bit memiliki biaya tetap total Rp200.000.000 per bulan. Biaya variabel per unit adalah Rp15.000 dan harga jual per unit adalah Rp25.000. Berapa titik impas (break-even point) dalam unit?",
+    options: [
+      "10.000 unit",
+      "13.333 unit",
+      "8.000 unit",
+      "20.000 unit"
+    ],
+    correctAnswerIndex: 3,
+    stage: 'case-study',
+  },
+  {
+    id: 87,
+    module: 14,
+    question: "Jika PT Cyberpunk membeli 30% saham PT Netrunner, metode akuntansi apa yang paling tepat untuk mencatat investasi ini, dengan asumsi PT Cyberpunk memiliki pengaruh signifikan?",
+    options: [
+      "Metode Biaya (Cost Method)",
+      "Metode Nilai Wajar (Fair Value Method)",
+      "Metode Ekuitas (Equity Method)",
+      "Konsolidasi"
+    ],
+    correctAnswerIndex: 2,
+    stage: 'case-study',
+  },
+  {
+    id: 88,
+    module: 14,
+    question: "Laporan Arus Kas PT Arcade menunjukkan arus kas bersih dari aktivitas operasi sebesar Rp150 juta, arus kas bersih dari aktivitas investasi sebesar (Rp200 juta), dan arus kas bersih dari aktivitas pendanaan sebesar Rp80 juta. Berapa kenaikan/penurunan bersih kas selama periode tersebut?",
+    options: [
+      "Kenaikan Rp30 juta",
+      "Penurunan Rp30 juta",
+      "Kenaikan Rp50 juta",
+      "Penurunan Rp50 juta"
+    ],
+    correctAnswerIndex: 0,
+    stage: 'case-study',
+  },
+  {
+    id: 89,
+    module: 14,
+    question: "Sebuah perusahaan menghapuskan piutang tak tertagih senilai Rp5.000.000 menggunakan metode penyisihan. Bagaimana jurnal untuk transaksi ini?",
+    options: [
+      "(Dr) Beban Piutang Tak Tertagih, (Cr) Piutang Usaha",
+      "(Dr) Penyisihan Piutang Tak Tertagih, (Cr) Piutang Usaha",
+      "(Dr) Piutang Usaha, (Cr) Penyisihan Piutang Tak Tertagih",
+      "(Dr) Beban Piutang Tak Tertagih, (Cr) Kas"
+    ],
+    correctAnswerIndex: 1,
+    stage: 'case-study',
+  },
+  {
+    id: 90,
+    module: 14,
+    question: "PT Pixel Perfect memiliki 50.000 lembar saham biasa (nilai nominal Rp1.000) dan Laba Ditahan Rp200.000.000. Perusahaan mengumumkan dividen saham 10%. Nilai pasar saham saat itu adalah Rp2.500 per lembar. Berapa jumlah yang akan dipindahkan dari Laba Ditahan ke Modal Disetor?",
+    options: [
+      "Rp5.000.000",
+      "Rp12.500.000",
+      "Rp7.500.000",
+      "Rp50.000.000"
+    ],
+    correctAnswerIndex: 1,
+    stage: 'case-study',
+  },
+  {
+    id: 91,
+    module: 14,
+    question: "Sebuah perusahaan dagang memiliki data berikut: Penjualan Rp800 juta, Retur Penjualan Rp20 juta, Diskon Penjualan Rp10 juta, HPP Rp450 juta. Berapa Laba Kotor perusahaan?",
+    options: [
+      "Rp350.000.000",
+      "Rp320.000.000",
+      "Rp330.000.000",
+      "Rp340.000.000"
+    ],
+    correctAnswerIndex: 1,
+    stage: 'case-study',
+  },
+  {
+    id: 92,
+    module: 14,
+    question: "Pada awal tahun, ekuitas PT Grid adalah Rp500 juta. Selama tahun berjalan, perusahaan menghasilkan laba bersih Rp80 juta, pemilik melakukan penarikan (prive) Rp30 juta, dan ada tambahan investasi dari pemilik Rp50 juta. Berapa saldo ekuitas pada akhir tahun?",
+    options: [
+      "Rp600.000.000",
+      "Rp580.000.000",
+      "Rp500.000.000",
+      "Rp550.000.000"
+    ],
+    correctAnswerIndex: 0,
+    stage: 'case-study',
+  },
+  {
+    id: 93,
+    module: 14,
+    question: "Perusahaan membayar premi asuransi untuk 2 tahun ke depan sebesar Rp24.000.000 pada 1 Januari. Ayat jurnal penyesuaian yang diperlukan pada 31 Desember tahun yang sama adalah...",
+    options: [
+      "(Dr) Beban Asuransi Rp24.000.000, (Cr) Asuransi Dibayar di Muka Rp24.000.000",
+      "(Dr) Beban Asuransi Rp12.000.000, (Cr) Kas Rp12.000.000",
+      "(Dr) Beban Asuransi Rp12.000.000, (Cr) Asuransi Dibayar di Muka Rp12.000.000",
+      "(Dr) Asuransi Dibayar di Muka Rp12.000.000, (Cr) Beban Asuransi Rp12.000.000"
+    ],
+    correctAnswerIndex: 2,
+    stage: 'case-study',
+  },
+  {
+    id: 94,
+    module: 14,
+    question: "PT Matrix mengakuisisi PT Cyberspace dengan membayar Rp5 miliar. Nilai wajar aset bersih PT Cyberspace yang dapat diidentifikasi adalah Rp4,5 miliar. Transaksi ini akan menghasilkan...",
+    options: [
+      "Goodwill sebesar Rp500 juta.",
+      "Laba dari pembelian sebesar Rp500 juta.",
+      "Aset tidak berwujud sebesar Rp500 juta.",
+      "Tidak ada Goodwill."
+    ],
+    correctAnswerIndex: 0,
+    stage: 'case-study',
+  },
+  {
+    id: 95,
+    module: 14,
+    question: "Sebuah perusahaan memiliki utang obligasi dengan nilai tercatat Rp980.000.000. Perusahaan melunasi obligasi tersebut dengan harga Rp990.000.000. Hasil dari pelunasan ini adalah...",
+    options: [
+      "Keuntungan pelunasan obligasi Rp10.000.000",
+      "Kerugian pelunasan obligasi Rp10.000.000",
+      "Tidak ada untung atau rugi",
+      "Pengurangan beban bunga Rp10.000.000"
+    ],
+    correctAnswerIndex: 1,
+    stage: 'case-study',
+  },
+  {
+    id: 96,
+    module: 14,
+    question: "Manakah dari berikut ini yang akan menyebabkan perbedaan antara laba menurut akuntansi dan laba menurut pajak yang bersifat permanen?",
+    options: [
+      "Beban penyusutan yang berbeda metodenya.",
+      "Pendapatan bunga dari obligasi pemerintah daerah (bebas pajak).",
+      "Beban garansi yang diestimasi.",
+      "Pendapatan sewa diterima di muka."
+    ],
+    correctAnswerIndex: 1,
+    stage: 'case-study',
+  },
+  {
+    id: 97,
+    module: 14,
+    question: "PT Lo-Fi mencatat gaji karyawan sebesar Rp100.000.000 untuk bulan Desember, namun baru akan dibayarkan pada 5 Januari. Ayat jurnal penyesuaian pada 31 Desember adalah...",
+    options: [
+      "(Dr) Beban Gaji, (Cr) Kas",
+      "(Dr) Beban Gaji, (Cr) Utang Gaji",
+      "(Dr) Utang Gaji, (Cr) Beban Gaji",
+      "Tidak perlu jurnal penyesuaian."
+    ],
+    correctAnswerIndex: 1,
+    stage: 'case-study',
+  },
+  {
+    id: 98,
+    module: 14,
+    question: "Jika sebuah perusahaan melakukan pemecahan saham (stock split) 2-untuk-1, apa dampaknya pada total ekuitas?",
+    options: [
+      "Total ekuitas meningkat dua kali lipat.",
+      "Total ekuitas berkurang setengahnya.",
+      "Tidak ada dampak pada total ekuitas.",
+      "Laba ditahan akan berkurang."
+    ],
+    correctAnswerIndex: 2,
+    stage: 'case-study',
+  },
+  {
+    id: 99,
+    module: 14,
+    question: "Dalam sistem biaya pesanan, jika biaya overhead pabrik yang dibebankan (applied) lebih besar dari biaya overhead pabrik aktual, selisihnya disebut...",
+    options: [
+      "Overhead dibebankan kurang (underapplied)",
+      "Overhead dibebankan lebih (overapplied)",
+      "Selisih volume",
+      "Selisih efisiensi"
+    ],
+    correctAnswerIndex: 1,
+    stage: 'case-study',
+  },
+  {
+    id: 100,
+    module: 14,
+    question: "Perusahaan A memiliki perputaran aset (asset turnover) 2.0 dan margin laba bersih (net profit margin) 5%. Berapa return on assets (ROA) perusahaan?",
+    options: [
+      "10%",
+      "2.5%",
+      "7%",
+      "40%"
+    ],
+    correctAnswerIndex: 0,
+    stage: 'case-study',
+  },
+  {
+    id: 101,
+    module: 14,
+    question: "Manakah dari prinsip pengendalian intern berikut yang paling efektif untuk mencegah seorang karyawan mencuri kas dan memanipulasi catatan akuntansi untuk menyembunyikannya?",
+    options: [
+      "Dokumentasi yang memadai",
+      "Pengecekan independen",
+      "Pemisahan tugas (kasir dan pencatat akuntansi dipisah)",
+      "Pengamanan fisik aset"
+    ],
+    correctAnswerIndex: 2,
+    stage: 'case-study',
+  },
+  {
+    id: 102,
+    module: 14,
+    question: "Sebuah perusahaan menerima kas Rp60.000.000 di muka untuk jasa yang akan diberikan selama 6 bulan ke depan. Jurnal saat menerima kas adalah...",
+    options: [
+      "(Dr) Kas, (Cr) Pendapatan Jasa",
+      "(Dr) Kas, (Cr) Pendapatan Diterima di Muka",
+      "(Dr) Piutang Usaha, (Cr) Pendapatan Jasa",
+      "(Dr) Kas, (Cr) Piutang Usaha"
+    ],
+    correctAnswerIndex: 1,
+    stage: 'case-study',
+  },
+  {
+    id: 103,
+    module: 14,
+    question: "Jika nilai persediaan akhir dilaporkan terlalu tinggi (overstated), apa dampaknya pada laporan keuangan periode berjalan?",
+    options: [
+      "HPP terlalu tinggi, Laba Kotor terlalu rendah.",
+      "HPP terlalu rendah, Laba Kotor terlalu tinggi.",
+      "Aset terlalu rendah, Ekuitas terlalu rendah.",
+      "Tidak ada dampak pada Laba Kotor."
+    ],
+    correctAnswerIndex: 1,
+    stage: 'case-study',
+  },
+  {
+    id: 104,
+    module: 14,
+    question: "PT Analog membeli kembali 1.000 lembar sahamnya sendiri (saham treasuri) seharga Rp2.000 per lembar. Transaksi ini akan...",
+    options: [
+      "Meningkatkan total ekuitas sebesar Rp2.000.000",
+      "Mengurangi total ekuitas sebesar Rp2.000.000",
+      "Tidak mempengaruhi total ekuitas",
+      "Meningkatkan laba ditahan"
+    ],
+    correctAnswerIndex: 1,
+    stage: 'case-study',
+  },
+  {
+    id: 105,
+    module: 14,
+    question: "Laporan posisi keuangan (neraca) menunjukkan Aset Rp1.000, Liabilitas Rp600, dan Ekuitas Rp400. Manakah dari transaksi berikut yang akan menjaga persamaan akuntansi tetap seimbang?",
+    options: [
+      "Membeli peralatan Rp100 secara kredit.",
+      "Membayar utang usaha Rp50 dengan kas.",
+      "Menerima kas Rp20 dari pelunasan piutang.",
+      "Semua jawaban di atas benar."
+    ],
+    correctAnswerIndex: 3,
+    stage: 'case-study',
   },
 ];
