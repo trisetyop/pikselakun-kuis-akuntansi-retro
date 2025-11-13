@@ -1,9 +1,8 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle, XCircle, BrainCircuit, Award, Repeat } from 'lucide-react';
+import { Award, Repeat, ArrowRight } from 'lucide-react';
 import { useQuizStore } from '@/stores/quizStore';
 import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 const GlitchText = ({ children, className }: { children: React.ReactNode; className?: string }) => {
   return (
@@ -49,9 +48,7 @@ const QuizView = () => {
   const submitAnswer = useQuizStore((s) => s.submitAnswer);
   const nextQuestion = useQuizStore((s) => s.nextQuestion);
   const question = questions[currentQuestionIndex];
-
-  if (!question) return null; // Guard clause to prevent crash on initial render
-
+  if (!question) return null;
   const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
   const getButtonClass = (index: number) => {
     if (!isAnswerSubmitted) {
@@ -142,8 +139,10 @@ const ResultsView = () => {
   const score = useQuizStore((s) => s.score);
   const questions = useQuizStore((s) => s.questions);
   const restartQuiz = useQuizStore((s) => s.restartQuiz);
+  const quizStage = useQuizStore((s) => s.quizStage);
+  const startAdvancedQuiz = useQuizStore((s) => s.startAdvancedQuiz);
   const totalQuestions = questions.length;
-  const percentage = Math.round((score / totalQuestions) * 100);
+  const percentage = totalQuestions > 0 ? Math.round((score / totalQuestions) * 100) : 0;
   return (
     <motion.div
       initial={{ opacity: 0, y: 50 }}
@@ -152,7 +151,9 @@ const ResultsView = () => {
     >
       <div className="space-y-2">
         <h2 className="font-pixel text-5xl text-neon-cyan">
-          <GlitchText>Hasil Kuis</GlitchText>
+          <GlitchText>
+            {quizStage === 'basic' ? 'Tahap 1 Selesai' : 'Kuis Selesai!'}
+          </GlitchText>
         </h2>
         <Award className="w-24 h-24 mx-auto text-neon-green animate-pulse" />
       </div>
@@ -161,15 +162,31 @@ const ResultsView = () => {
         <p className="font-pixel text-6xl text-neon-green">{percentage}%</p>
         <p className="text-xl text-neon-cyan">({score} dari {totalQuestions} benar)</p>
       </div>
-      <motion.button
-        whileHover={{ scale: 1.05, boxShadow: '0 0 25px #39ff14' }}
-        whileTap={{ scale: 0.95 }}
-        onClick={restartQuiz}
-        className="font-pixel text-2xl bg-background border-2 border-neon-green text-neon-green px-8 py-4 shadow-neon-green-glow flex items-center gap-3 mx-auto"
-      >
-        <Repeat className="w-6 h-6" />
-        Ulangi Kuis
-      </motion.button>
+      <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <motion.button
+          whileHover={{ scale: 1.05, boxShadow: '0 0 25px #ff00ff' }}
+          whileTap={{ scale: 0.95 }}
+          onClick={restartQuiz}
+          className="font-pixel text-xl bg-background border-2 border-neon-magenta text-neon-magenta px-6 py-3 shadow-neon-magenta-glow flex items-center gap-3"
+        >
+          <Repeat className="w-5 h-5" />
+          Ulangi Kuis
+        </motion.button>
+        {quizStage === 'basic' && (
+          <motion.button
+            whileHover={{ scale: 1.05, boxShadow: '0 0 25px #39ff14' }}
+            whileTap={{ scale: 0.95 }}
+            onClick={startAdvancedQuiz}
+            className="font-pixel text-xl bg-background border-2 border-neon-green text-neon-green px-6 py-3 shadow-neon-green-glow flex items-center gap-3"
+          >
+            Lanjut ke Soal Lanjutan
+            <ArrowRight className="w-5 h-5" />
+          </motion.button>
+        )}
+      </div>
+      {quizStage === 'advanced' && (
+        <p className="font-mono text-neon-green text-lg">Selamat! Anda telah menyelesaikan semua tahap.</p>
+      )}
     </motion.div>
   );
 };
@@ -186,7 +203,7 @@ export function HomePage() {
         </AnimatePresence>
       </div>
       <footer className="absolute bottom-4 text-center text-neon-cyan/50 text-sm">
-        Built with ❤️ at Cloudflare
+        Built with ❤�� at Cloudflare
       </footer>
     </main>
   );

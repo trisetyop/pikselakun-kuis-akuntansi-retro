@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { quizQuestions, Question } from '@/data/questions';
 type QuizStatus = 'menu' | 'active' | 'finished';
+type QuizStage = 'basic' | 'advanced';
 type Difficulty = 'Sulit' | 'Sedang' | 'Mudah';
 interface AnswerState {
   questionId: number;
@@ -14,11 +15,13 @@ interface QuizState {
   userAnswers: AnswerState[];
   score: number;
   quizStatus: QuizStatus;
+  quizStage: QuizStage;
   selectedAnswerIndex: number | null;
   isAnswerSubmitted: boolean;
 }
 interface QuizActions {
   startQuiz: () => void;
+  startAdvancedQuiz: () => void;
   selectAnswer: (answerIndex: number) => void;
   submitAnswer: () => void;
   nextQuestion: (difficulty: Difficulty) => void;
@@ -33,16 +36,28 @@ const initialState: QuizState = {
   userAnswers: [],
   score: 0,
   quizStatus: 'menu',
+  quizStage: 'basic',
   selectedAnswerIndex: null,
   isAnswerSubmitted: false,
 };
 export const useQuizStore = create<QuizState & QuizActions>((set, get) => ({
   ...initialState,
   startQuiz: () => {
+    const basicQuestions = quizQuestions.filter(q => q.stage === 'basic');
     set({
       ...initialState,
-      questions: shuffleQuestions(quizQuestions),
+      questions: shuffleQuestions(basicQuestions),
       quizStatus: 'active',
+      quizStage: 'basic',
+    });
+  },
+  startAdvancedQuiz: () => {
+    const advancedQuestions = quizQuestions.filter(q => q.stage === 'advanced');
+    set({
+      ...initialState,
+      questions: shuffleQuestions(advancedQuestions),
+      quizStatus: 'active',
+      quizStage: 'advanced',
     });
   },
   selectAnswer: (answerIndex: number) => {
